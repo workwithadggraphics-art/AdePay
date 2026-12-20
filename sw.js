@@ -1,5 +1,5 @@
 // Caches only the same-origin app shell. Supabase (cross-origin) calls are never cached, so no loan or account data is stored.
-const V = 'adepay-shell-v11';
+const V = 'adepay-shell-v12';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192 (2).png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
