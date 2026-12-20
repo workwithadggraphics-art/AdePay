@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdePay | Business loans with clear terms</title>
+<meta name="description" content="Explore business financing with clear terms, transparent repayment details and a simple digital process.">
+<meta name="theme-color" content="#121B3C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#121B3C;--navy2:#1B2754;--sky:#70ABF9;--orange:#FF5600;--green:#1DCB71;--paper:#F4F8FF;--muted:#44507A;--line:#D5DFF3;--err:#B3261E}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.5 Manrope,system-ui,sans-serif;color:var(--navy);background:var(--navy)}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.dark{color:#fff;background:radial-gradient(120% 70% at 85% 0%,#2A4A8F 0%,var(--navy) 60%) fixed;min-height:100vh;min-height:100dvh}
+.wrap{max-width:960px;margin:0 auto;padding:20px;padding-top:max(20px,env(safe-area-inset-top))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo svg{width:36px;height:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;border:2px solid transparent;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--orange);color:var(--navy)}
+.btn.sec{border-color:var(--sky);color:#fff;background:transparent}
+.btn.ink{background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.btn.block{width:100%}
+.hero{display:grid;gap:32px;padding:32px 0 24px}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.lead{color:#D6E4FF;max-width:44ch;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ticket{background:#fff;color:var(--navy);border-radius:20px;padding:20px;max-width:380px;box-shadow:0 24px 48px rgba(0,0,0,.35);position:relative}
+.ticket small{color:var(--muted);display:block}
+.lid{font:800 26px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin:4px 0 14px}
+.ticket hr{border:0;border-top:2px dashed var(--line);margin:14px 0}
+.chip{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:14px;color:#0B6B3A;background:#DDF8EA;border-radius:99px;padding:4px 12px}
+.sample{position:absolute;top:14px;right:16px;font-size:13px;color:var(--muted)}
+.how{background:var(--paper);color:var(--navy);padding:40px 0}
+.how ol{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.how li{counter-increment:s;padding-left:48px;position:relative}
+.how li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.how h2,.how h3{margin:0 0 4px}
+.how p{margin:0;color:var(--muted)}
+.trust{display:grid;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+footer{background:var(--navy);color:#B8C7EE;padding:24px 0;font-size:14px}
+footer a{color:#fff;margin-right:16px}
+.card{background:#fff;color:var(--navy);border-radius:20px;padding:24px;max-width:440px;margin:24px auto;box-shadow:0 24px 48px rgba(0,0,0,.3)}
+.card h2{margin:0 0 4px;font-size:26px}
+.tabs{display:flex;gap:4px;background:var(--paper);border-radius:12px;padding:4px;margin:16px 0}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input[type=email],input[type=text],input[type=password]{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}
+input[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;margin:4px 0 0;min-height:0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+.muted{color:var(--muted)}
+.agree{max-height:44vh;overflow:auto;border:2px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;white-space:pre-wrap}
+.avs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.avs button{border:3px solid transparent;border-radius:50%;padding:0;background:none;cursor:pointer;aspect-ratio:1}
+.avs button[aria-pressed=true]{border-color:var(--navy)}
+.av{display:grid;place-items:center;border-radius:50%;width:100%;height:100%;font-weight:800;font-size:26px;color:var(--navy)}
+.light{background:var(--paper);color:var(--navy);min-height:100vh;min-height:100dvh}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.top .av{width:44px;height:44px;font-size:18px;flex:none}
+.top h1{font-size:20px;margin:0;letter-spacing:0;flex:1}
+.panel{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;border:1px solid var(--line)}
+.panel h2{font-size:18px;margin:0 0 8px}
+.amt{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.empty{color:var(--muted);margin:0}
+.intro{position:fixed;inset:0;background:var(--navy);display:grid;place-items:center;z-index:9;transition:opacity .35s}
+.intro .logo{font-size:34px;animation:swipe .8s cubic-bezier(.2,.8,.2,1) both}
+.intro .logo svg{width:52px;height:52px}
+@keyframes swipe{from{clip-path:inset(0 100% 0 0);transform:translateX(-16px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.off{background:var(--orange);color:var(--navy);text-align:center;font-weight:800;padding:8px}
+.slide{animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:760px){.hero{grid-template-columns:1.2fr 1fr;align-items:center;padding:64px 0 48px}.trust{grid-template-columns:repeat(3,1fr)}.how ol{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="mk" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#1B2754" stroke="#70ABF9" stroke-width="2"/><path d="M13 36 24 11l11 25" fill="none" stroke="#70ABF9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 28h11" stroke="#FF5600" stroke-width="5" stroke-linecap="round"/></symbol></svg>
+<div id="off" class="off" hidden role="status">You are offline. Some actions will not work until you reconnect.</div>
+<div id="intro" class="intro" aria-hidden="true"><div class="logo"><svg><use href="#mk"/></svg>AdePay</div></div>
+
+<main id="v-landing" class="dark" hidden>
+ <div class="wrap">
+  <div class="logo"><svg><use href="#mk"/></svg>AdePay</div>
+  <section class="hero">
+   <div>
+    <h1>Give your business room to grow.</h1>
+    <p class="lead">Explore business financing with clear terms, transparent repayment details, and a simple digital process.</p>
+    <div class="cta"><button class="btn pri" data-go="up">Get Started</button><button class="btn sec" data-go="in">Sign In</button></div>
+   </div>
+   <div class="ticket" aria-label="Sample loan record">
+    <span class="sample">Sample</span>
+    <small>Your Loan ID</small><div class="lid">ADP-7K3Q-9XMD</div>
+    <small>Put this in your transfer narration so we can match your repayment.</small>
+    <hr><span class="chip">&#10003; Disbursement confirmed</span>
+   </div>
+  </section>
+ </div>
+ <section class="how"><div class="wrap">
+  <h2 style="margin-top:0">How AdePay works</h2>
+  <ol>
+   <li><h3>Apply</h3><p>Pick a loan and tell us the amount.</p></li>
+   <li><h3>Review the offer</h3><p>See interest, fees and total repayable first.</p></li>
+   <li><h3>Get funded</h3><p>Status changes only after we confirm the transfer.</p></li>
+   <li><h3>Repay with your Loan ID</h3><p>Upload your receipt and track it.</p></li>
+  </ol>
+  <div class="trust">
+   <div><h3>Full cost up front</h3><p class="muted">Every charge is shown before you accept.</p></div>
+   <div><h3>People check payments</h3><p class="muted">A staff member confirms each repayment.</p></div>
+   <div><h3>Your records, always</h3><p class="muted">Loan and repayment history stay visible.</p></div>
+  </div>
+ </div></section>
+ <footer><div class="wrap"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a><p>Loan approval is not guaranteed. Terms apply.</p></div></footer>
+</main>
+
+<main id="v-auth" class="dark" hidden><div class="wrap">
+ <div class="logo"><svg><use href="#mk"/></svg>AdePay</div>
+ <div class="card slide">
+  <div class="tabs" role="tablist"><button role="tab" id="t-up" aria-selected="true">Create account</button><button role="tab" id="t-in" aria-selected="false">Sign in</button></div>
+  <form id="f-up" novalidate>
+   <label for="u-email">Gmail address</label><input id="u-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com"><p class="err" data-for="email" role="alert"></p>
+   <label for="u-name">Username</label><input id="u-name" name="username" type="text" autocomplete="username" autocapitalize="none"><p class="err" data-for="username" role="alert"></p>
+   <label for="u-pw">Password</label><input id="u-pw" name="password" type="password" autocomplete="new-password"><p class="err" data-for="password" role="alert"></p>
+   <label for="u-pw2">Confirm password</label><input id="u-pw2" name="confirm" type="password" autocomplete="new-password"><p class="err" data-for="confirm" role="alert"></p>
+   <label class="chk"><input type="checkbox" name="age">I am 18 or older and meet the eligibility requirements.</label><p class="err" data-for="age" role="alert"></p>
+   <p class="err" data-for="form" role="alert"></p>
+   <button class="btn pri block" style="margin-top:16px">Create account</button>
+  </form>
+  <form id="f-in" novalidate hidden>
+   <label for="i-email">Gmail address</label><input id="i-email" name="email" type="email" autocomplete="email" inputmode="email"><p class="err" data-for="email" role="alert"></p>
+   <label for="i-pw">Password</label><input id="i-pw" name="password" type="password" autocomplete="current-password"><p class="err" data-for="password" role="alert"></p>
+   <p class="err" data-for="form" role="alert"></p>
+   <button class="btn pri block" style="margin-top:16px">Sign in</button>
+   <p class="muted" style="margin:14px 0 0"><button type="button" id="forgot" class="btn ghost" style="min-height:40px">Forgot password?</button></p>
+  </form>
+  <p class="muted" style="font-size:14px;margin:16px 0 0">By continuing you agree to review our terms and privacy notice.</p>
+  <button class="btn ghost block" style="margin-top:12px" data-go="home">Back</button>
+ </div>
+</div></main>
+
+<main id="v-verify" class="dark" hidden><div class="wrap"><div class="card slide">
+ <h2>Check your inbox</h2>
+ <p>We sent a verification link to <strong id="vmail"></strong>. Open it on this device, then continue.</p>
+ <p class="err" id="vmsg" role="status" style="color:var(--muted)"></p>
+ <button class="btn pri block" id="vdone">I have verified</button>
+ <button class="btn ghost block" id="vresend" style="margin-top:10px">Resend email</button>
+ <button class="btn ghost block" data-out style="margin-top:10px">Use a different account</button>
+</div></div></main>
+
+<main id="v-agreement" class="dark" hidden><div class="wrap"><div class="card slide" style="max-width:560px">
+ <h2 id="ag-t"></h2><p class="muted" id="ag-v"></p>
+ <div class="agree" id="ag-b" tabindex="0" aria-label="Agreement text"></div>
+ <label class="chk"><input type="checkbox" id="ag-ok">I have read and accept this agreement.</label>
+ <p class="err" id="ag-e" role="alert"></p>
+ <button class="btn pri block" id="ag-acc" style="margin-top:16px">Accept and continue</button>
+ <button class="btn ghost block" id="ag-dec" style="margin-top:10px">Decline</button>
+</div></div></main>
+
+<main id="v-avatar" class="dark" hidden><div class="wrap"><div class="card slide">
+ <h2>Choose your avatar</h2><p class="muted">You can change it later in settings.</p>
+ <div class="avs" id="avs"></div>
+ <button class="btn pri block" id="av-save">Save and continue</button>
+ <button class="btn ghost block" id="av-skip" style="margin-top:10px">Skip for now</button>
+</div></div></main>
+
+<main id="v-dash" class="light" hidden><div class="wrap">
+ <div class="top"><span id="d-av" style="width:44px;height:44px;flex:none"></span><h1 id="d-hi"></h1><button class="btn ghost" data-out style="min-height:40px">Sign out</button></div>
+ <section class="panel" aria-labelledby="cl"><h2 id="cl">Current loan amount</h2><div class="amt" id="d-amt"></div>
+  <p class="empty">You have no active loan. Explore the options when you are ready to apply.</p>
+  <button class="btn pri" style="margin-top:14px" aria-disabled="true">Explore loan options</button>
+  <p class="muted" style="font-size:14px;margin:8px 0 0">Loan products are coming in the next release.</p></section>
+ <section class="panel"><h2>Recent activity</h2><p class="empty">Nothing yet. Updates on applications and repayments will appear here.</p></section>
+ <section class="panel"><h2>Loan history</h2><p class="empty">Your past loans will be listed here.</p></section>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(ADEPAY.SUPABASE_URL,ADEPAY.SUPABASE_ANON_KEY);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const VIEWS=['landing','auth','verify','agreement','avatar','dash'];
+const AV=['#70ABF9','#1DCB71','#FF8A4D','#B79CFF','#FFC24B','#5BD1D7'];
+const ngn=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'});
+let cur='',ag=null,pick=0,P=null;
+function show(v){cur=v;VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);scrollTo(0,0)}
+function avatar(id,name){const i=+String(id||'a0').slice(1)||0;const s=document.createElement('span');s.className='av';s.style.background=AV[i%6];s.textContent=(name||'?')[0].toUpperCase();return s}
+function errs(f,e){$$('[data-for]',f).forEach(p=>{const k=p.dataset.for,i=f.elements[k];p.textContent=e[k]||'';if(i&&i.setAttribute)i.setAttribute('aria-invalid',!!e[k])});const first=Object.keys(e).find(k=>f.elements[k]);if(first)f.elements[first].focus()}
+function busy(f,b){$$('button',f).forEach(x=>x.disabled=b)}
+function tab(up){$('#f-up').hidden=!up;$('#f-in').hidden=up;$('#t-up').setAttribute('aria-selected',up);$('#t-in').setAttribute('aria-selected',!up)}
+
+async function route(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){if(cur!=='landing'&&cur!=='auth'&&cur!=='verify')show('landing');return}
+  const u=session.user;
+  if(!u.email_confirmed_at){$('#vmail').textContent=u.email;return show('verify')}
+  const[a,b,c]=await Promise.all([
+    sb.from('profiles').select('username,avatar_id').eq('id',u.id).single(),
+    sb.from('agreements').select('*').eq('is_current',true).maybeSingle(),
+    sb.from('agreement_acceptances').select('agreement_version').eq('user_id',u.id)]);
+  P=a.data;if(!P)return show('landing');
+  ag=b.data;
+  if(ag&&!(c.data||[]).some(x=>x.agreement_version===ag.version)){
+    $('#ag-t').textContent=ag.title;$('#ag-v').textContent='Version '+ag.version;$('#ag-b').textContent=ag.body;$('#ag-ok').checked=false;$('#ag-e').textContent='';return show('agreement')}
+  if(!P.avatar_id){buildAvs();return show('avatar')}
+  $('#d-hi').textContent='Hi, '+P.username;$('#d-av').replaceChildren(avatar(P.avatar_id,P.username));
+  $('#d-amt').textContent=ngn.format(0); // Phase 2 replaces this with a server-calculated balance
+  show('dash')
+}
+function buildAvs(){pick=0;const w=$('#avs');w.replaceChildren(...AV.map((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Avatar '+(i+1));b.setAttribute('aria-pressed',i===0);b.append(avatar('a'+i,P.username));b.onclick=()=>{pick=i;$$('button',w).forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};return b}))}
+async function saveAv(i){const{error}=await sb.rpc('set_avatar',{a:'a'+i});if(!error)route()}
+
+$$('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='home')return show('landing');tab(g==='up');show('auth')});
+$$('[data-out]').forEach(b=>b.onclick=async()=>{await sb.auth.signOut();show('landing')});
+$('#t-up').onclick=()=>tab(true);$('#t-in').onclick=()=>tab(false);
+
+$('#f-up').onsubmit=async e=>{e.preventDefault();const f=e.target,email=f.email.value.trim().toLowerCase(),un=f.username.value.trim(),pw=f.password.value,er={};
+  if(!/^[^\s@]+@gmail\.com$/.test(email))er.email='Use a Gmail address, like name@gmail.com.';
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(un))er.username='Use 3 to 20 letters, numbers or underscores.';
+  if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(pw))er.password='Use at least 8 characters, with a letter and a number.';
+  if(pw!==f.confirm.value)er.confirm='Passwords do not match.';
+  if(!f.age.checked)er.age='Confirm that you are 18 or older to continue.';
+  busy(f,true);
+  if(!er.username){const{data:ok}=await sb.rpc('username_available',{u:un});if(ok===false)er.username='That username is taken. Try another.'}
+  if(Object.keys(er).length){busy(f,false);return errs(f,er)}
+  errs(f,{});
+  const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{username:un},emailRedirectTo:location.origin}});
+  busy(f,false);
+  if(error)return errs(f,{form:error.message});
+  if(data.session)route();else{$('#vmail').textContent=email;show('verify')}};
+
+$('#f-in').onsubmit=async e=>{e.preventDefault();const f=e.target,er={};
+  if(!f.email.value.trim())er.email='Enter your email address.';if(!f.password.value)er.password='Enter your password.';
+  if(Object.keys(er).length)return errs(f,er);
+  busy(f,true);const{error}=await sb.auth.signInWithPassword({email:f.email.value.trim().toLowerCase(),password:f.password.value});busy(f,false);
+  if(error)return errs(f,{form:'Email or password is incorrect.'});
+  errs(f,{});route()};
+$('#forgot').onclick=async()=>{const m=$('#i-email').value.trim().toLowerCase();if(!m)return errs($('#f-in'),{email:'Enter your email first, then tap Forgot password.'});
+  await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin});errs($('#f-in'),{form:'If that account exists, a reset link is on its way.'})};
+
+$('#vdone').onclick=async()=>{await sb.auth.refreshSession();const{data:{session}}=await sb.auth.getSession();
+  if(session&&session.user.email_confirmed_at)route();else $('#vmsg').textContent='Not verified yet. Open the link in your email, then try again.'};
+$('#vresend').onclick=async()=>{const{error}=await sb.auth.resend({type:'signup',email:$('#vmail').textContent,options:{emailRedirectTo:location.origin}});
+  $('#vmsg').textContent=error?'Could not resend yet. Wait a minute and try again.':'Verification email sent.'};
+
+$('#ag-acc').onclick=async()=>{if(!$('#ag-ok').checked)return $('#ag-e').textContent='Tick the box to confirm you accept.';
+  const{error}=await sb.rpc('accept_agreement',{v:ag.version});if(error)return $('#ag-e').textContent=error.message;route()};
+$('#ag-dec').onclick=async()=>{await sb.auth.signOut();show('landing')};
+$('#av-save').onclick=()=>saveAv(pick);$('#av-skip').onclick=()=>saveAv(0);
+
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='TOKEN_REFRESHED'||ev==='USER_UPDATED')setTimeout(route,0)});
+const off=()=>$('#off').hidden=navigator.onLine;addEventListener('online',off);addEventListener('offline',off);off();
+(function boot(){const il=$('#intro'),seen=sessionStorage.getItem('ap_seen'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const end=()=>{il.style.opacity=0;setTimeout(()=>il.remove(),350)};
+  if(seen||rm)il.remove();else{sessionStorage.setItem('ap_seen',1);setTimeout(end,1100);il.onclick=end}
+  show('landing');route()})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
