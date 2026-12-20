@@ -29,6 +29,7 @@ const sb=supabase.createClient(ADEPAY.SUPABASE_URL,ADEPAY.SUPABASE_ANON_KEY),$=s
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(+n),fd=d=>new Date(d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
 let tab='apps';const msg=(m)=>$('#msg').textContent=m||'';
+const PA=l=>[].concat(l.payout_accounts||[])[0];
 async function init(){msg();const{data:{session}}=await sb.auth.getSession();$('#out').hidden=!session;
   if(!session){$('#login').hidden=false;$('#tabs').hidden=true;return}
   $('#login').hidden=true;const r=await sb.from('staff_roles').select('role').eq('user_id',session.user.id).maybeSingle();
@@ -39,10 +40,10 @@ async function load(){const L=$('#list');L.textContent='Loading…';let h='';
     if(error)return msg(error.message);
     h=(data||[]).map(a=>`<div class="it"><h3>${esc(a.application_reference)}: ${money(a.requested_amount)}</h3><p>${esc(a.profiles?.username)}, ${esc(a.loan_products?.name)}, ${fd(a.submitted_at)}</p><p>Business: ${esc(a.business_name)}</p><p>Purpose: ${esc(a.purpose)}</p>${a.customer_reply?`<p>Customer reply: ${esc(a.customer_reply)}</p>`:''}<p>Status: ${esc(a.status)}</p>
     <div class="acts"><button class="btn pri sm" data-id="${a.id}" data-d="approve">Approve</button><button class="btn sm" data-id="${a.id}" data-d="more_info">Ask for info</button><button class="btn sm" data-id="${a.id}" data-d="decline">Decline</button></div></div>`).join('')||'<p class="fine">No applications waiting.</p>'}
-  if(tab==='disb'){const{data,error}=await sb.from('loans').select('*,profiles(username)').eq('status','awaiting_disbursement').order('created_at');
+  if(tab==='disb'){const{data,error}=await sb.from('loans').select('*,profiles(username),payout_accounts(*)').eq('status','awaiting_disbursement').order('created_at');
     if(error)return msg(error.message);
-    h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: send ${money(l.principal_amount)}</h3><p>${esc(l.profiles?.username)}, accepted ${fd(l.created_at)}</p>
-    <div class="acts"><button class="btn pri sm" data-loan="${l.id}" data-amt="${l.principal_amount}">Confirm disbursed</button></div></div>`).join('')||'<p class="fine">No loans waiting for disbursement.</p>'}
+    h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: send ${money(l.principal_amount)}</h3><p>${esc(l.profiles?.username)}, accepted ${fd(l.created_at)}</p><p>Send to: ${PA(l)?esc(PA(l).bank_name)+', '+esc(PA(l).account_number)+', '+esc(PA(l).account_name)+' ('+esc(PA(l).account_type)+')':'<b>No payout account yet</b>'}</p>${PA(l)&&PA(l).account_type==='business'?'<p>Business account: confirm it belongs to the customer\'s business before sending.</p>':''}
+    <div class="acts"><button class="btn pri sm" data-loan="${l.id}" data-amt="${l.principal_amount}"${PA(l)?'':' disabled'}>Confirm disbursed</button><button class="btn sm" data-pa="${l.id}">Edit account</button></div></div>`).join('')||'<p class="fine">No loans waiting for disbursement.</p>'}
   if(tab==='loans'){const{data,error}=await sb.from('loans').select('*,profiles(username)').order('created_at',{ascending:false}).limit(50);
     if(error)return msg(error.message);
     h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: ${esc(l.status)}</h3><p>${esc(l.profiles?.username)}, outstanding ${money(l.outstanding_amount)} of ${money(l.total_repayable)}</p><p>${l.due_date?'Due '+fd(l.due_date):'Not disbursed'}</p></div>`).join('')||'<p class="fine">No loans yet.</p>'}
@@ -59,7 +60,9 @@ $('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;msg
   if(b.dataset.rc){const w=window.open('','_blank');const{data,error}=await sb.storage.from('receipts').createSignedUrl(b.dataset.rc,300);if(error||!data){if(w)w.close();return msg('Could not open the receipt.')}if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
   if(b.dataset.rep){const note=prompt('Note (required)');if(!note)return;let amt=null;if(b.dataset.d==='confirm'){amt=prompt('Amount received (naira)',b.dataset.amt);if(!amt)return;amt=+amt.replace(/,/g,'')}
     const{error}=await sb.rpc('staff_review_repayment',{p_rep:b.dataset.rep,p_decision:b.dataset.d,p_amount:amt,p_note:note});if(error)return msg(error.message);msg('Saved.');load()}
-  if(b.dataset.loan){const ref=prompt('Bank transfer reference');if(!ref)return;const amt=prompt('Amount transferred (naira)',b.dataset.amt);if(!amt)return;
+  if(b.dataset.pa){const bank=prompt('Bank name');if(!bank)return;const num=prompt('Account number (10 digits)');if(!num)return;const nm=prompt('Account name');if(!nm)return;const ty=prompt('Account type: personal or business','personal');if(!ty)return;const reason=prompt('Reason for the change (required)');if(!reason)return;
+    const{error}=await sb.rpc('staff_update_payout_account',{p_loan:b.dataset.pa,p_bank:bank,p_number:num,p_name:nm,p_type:ty.trim().toLowerCase(),p_reason:reason});if(error)return msg(error.message);msg('Account updated.');load()}
+  if(b.dataset.loan){if(!confirm('Check first: does the account name match the customer or their business? Tap OK to continue.'))return;const ref=prompt('Bank transfer reference');if(!ref)return;const amt=prompt('Amount transferred (naira)',b.dataset.amt);if(!amt)return;
     const{error}=await sb.rpc('staff_confirm_disbursement',{p_loan:b.dataset.loan,p_amount:+amt.replace(/,/g,''),p_ref:ref,p_note:prompt('Note (optional)')||''});if(error)return msg(error.message);msg('Disbursement recorded.');load()}};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));load()};
 $('#login').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)return msg('Email or password is incorrect.');init()};
