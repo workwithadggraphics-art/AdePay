@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>AdePay Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#121B3C;--sky:#70ABF9;--orange:#FF5600;--rule:#C9D6EE;--muted:#44507A}
+*{box-sizing:border-box}body{margin:0;font:400 15px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--navy);background:#FAFCFF}
+[hidden]{display:none!important}.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0 14px}header b{font-size:18px}
+button,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--navy);background:#fff;font-weight:600;cursor:pointer}
+.pri{background:var(--orange);border-color:var(--orange)}.sm{min-height:40px}
+input{width:100%;min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:0 14px;margin-top:10px;background:#fff}
+nav{display:flex;gap:6px;margin-bottom:12px}nav button{flex:1;min-height:44px;border:1px solid var(--rule);border-radius:12px;background:#fff;font-weight:600}
+nav button[aria-selected=true]{background:var(--navy);color:#fff}
+.it{border-top:1px solid var(--rule);padding:14px 0}.it h3{margin:0 0 4px;font-size:16px}.it p{margin:2px 0;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fine{font-size:13px;color:var(--muted)}
+#msg{min-height:1.4em;font-weight:600}
+</style></head><body><div class="wrap">
+<header><b>AdePay Admin</b><button class="btn sm" id="out" hidden>Sign out</button></header>
+<form id="login" hidden><p class="fine">Staff sign-in</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn pri" style="width:100%;margin-top:12px">Sign in</button></form>
+<nav id="tabs" hidden><button data-t="apps" aria-selected="true">Applications</button><button data-t="disb" aria-selected="false">Disbursements</button><button data-t="loans" aria-selected="false">Loans</button></nav>
+<p id="msg" role="status"></p><div id="list"></div><p class="fine" id="asof"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(ADEPAY.SUPABASE_URL,ADEPAY.SUPABASE_ANON_KEY),$=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(+n),fd=d=>new Date(d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
+let tab='apps';const msg=(m)=>$('#msg').textContent=m||'';
+async function init(){msg();const{data:{session}}=await sb.auth.getSession();$('#out').hidden=!session;
+  if(!session){$('#login').hidden=false;$('#tabs').hidden=true;return}
+  $('#login').hidden=true;const r=await sb.from('staff_roles').select('role').eq('user_id',session.user.id).maybeSingle();
+  if(!r.data){$('#tabs').hidden=true;$('#list').innerHTML='';return msg('This account does not have staff access.')}
+  $('#tabs').hidden=false;load()}
+async function load(){const L=$('#list');L.textContent='Loading…';let h='';
+  if(tab==='apps'){const{data,error}=await sb.from('loan_applications').select('*,profiles(username),loan_products(name)').in('status',['submitted','under_review','more_info']).order('submitted_at');
+    if(error)return msg(error.message);
+    h=(data||[]).map(a=>`<div class="it"><h3>${esc(a.application_reference)}: ${money(a.requested_amount)}</h3><p>${esc(a.profiles?.username)}, ${esc(a.loan_products?.name)}, ${fd(a.submitted_at)}</p><p>Business: ${esc(a.business_name)}</p><p>Purpose: ${esc(a.purpose)}</p><p>Status: ${esc(a.status)}</p>
+    <div class="acts"><button class="btn pri sm" data-id="${a.id}" data-d="approve">Approve</button><button class="btn sm" data-id="${a.id}" data-d="more_info">Ask for info</button><button class="btn sm" data-id="${a.id}" data-d="decline">Decline</button></div></div>`).join('')||'<p class="fine">No applications waiting.</p>'}
+  if(tab==='disb'){const{data,error}=await sb.from('loans').select('*,profiles(username)').eq('status','awaiting_disbursement').order('created_at');
+    if(error)return msg(error.message);
+    h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: send ${money(l.principal_amount)}</h3><p>${esc(l.profiles?.username)}, accepted ${fd(l.created_at)}</p>
+    <div class="acts"><button class="btn pri sm" data-loan="${l.id}" data-amt="${l.principal_amount}">Confirm disbursed</button></div></div>`).join('')||'<p class="fine">No loans waiting for disbursement.</p>'}
+  if(tab==='loans'){const{data,error}=await sb.from('loans').select('*,profiles(username)').order('created_at',{ascending:false}).limit(50);
+    if(error)return msg(error.message);
+    h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: ${esc(l.status)}</h3><p>${esc(l.profiles?.username)}, outstanding ${money(l.outstanding_amount)} of ${money(l.total_repayable)}</p><p>${l.due_date?'Due '+fd(l.due_date):'Not disbursed'}</p></div>`).join('')||'<p class="fine">No loans yet.</p>'}
+  L.innerHTML=h;$('#asof').textContent='As of '+new Date().toLocaleString('en-NG')}
+$('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;msg();
+  if(b.dataset.d){const reason=prompt('Reason or note (required)');if(!reason)return;
+    const{error}=await sb.rpc('staff_decide_application',{p_app:b.dataset.id,p_decision:b.dataset.d,p_reason:reason});if(error)return msg(error.message);msg('Saved.');load()}
+  if(b.dataset.loan){const ref=prompt('Bank transfer reference');if(!ref)return;const amt=prompt('Amount transferred (naira)',b.dataset.amt);if(!amt)return;
+    const{error}=await sb.rpc('staff_confirm_disbursement',{p_loan:b.dataset.loan,p_amount:+amt.replace(/,/g,''),p_ref:ref,p_note:prompt('Note (optional)')||''});if(error)return msg(error.message);msg('Disbursement recorded.');load()}};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));load()};
+$('#login').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)return msg('Email or password is incorrect.');init()};
+$('#out').onclick=async()=>{await sb.auth.signOut();$('#list').innerHTML='';init()};
+init();
+</script></body></html>
