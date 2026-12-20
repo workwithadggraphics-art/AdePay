@@ -19,7 +19,7 @@ nav button[aria-selected=true]{background:var(--navy);color:#fff}
 </style></head><body><div class="wrap">
 <header><b>AdePay Admin</b><button class="btn sm" id="out" hidden>Sign out</button></header>
 <form id="login" hidden><p class="fine">Staff sign-in</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="btn pri" style="width:100%;margin-top:12px">Sign in</button></form>
-<nav id="tabs" hidden><button data-t="apps" aria-selected="true">Applications</button><button data-t="disb" aria-selected="false">Disbursements</button><button data-t="loans" aria-selected="false">Loans</button></nav>
+<nav id="tabs" hidden><button data-t="apps" aria-selected="true">Applications</button><button data-t="disb" aria-selected="false">Disbursements</button><button data-t="rep" aria-selected="false">Repayments</button><button data-t="loans" aria-selected="false">Loans</button></nav>
 <p id="msg" role="status"></p><div id="list"></div><p class="fine" id="asof"></p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -46,10 +46,16 @@ async function load(){const L=$('#list');L.textContent='Loading…';let h='';
   if(tab==='loans'){const{data,error}=await sb.from('loans').select('*,profiles(username)').order('created_at',{ascending:false}).limit(50);
     if(error)return msg(error.message);
     h=(data||[]).map(l=>`<div class="it"><h3>${esc(l.loan_id)}: ${esc(l.status)}</h3><p>${esc(l.profiles?.username)}, outstanding ${money(l.outstanding_amount)} of ${money(l.total_repayable)}</p><p>${l.due_date?'Due '+fd(l.due_date):'Not disbursed'}</p></div>`).join('')||'<p class="fine">No loans yet.</p>'}
+  if(tab==='rep'){const{data,error}=await sb.from('repayments').select('*,profiles(username),loans(loan_id,outstanding_amount)').eq('status','pending').order('submitted_at');
+    if(error)return msg(error.message);
+    h=(data||[]).map(r=>`<div class="it"><h3>${esc(r.loans?.loan_id)}: ${money(r.amount_claimed)}</h3><p>${esc(r.profiles?.username)}, paid ${fd(r.paid_on)}, ref ${esc(r.bank_reference)}</p><p>Outstanding now ${money(r.loans?.outstanding_amount)}</p><div class="acts"><button class="btn sm" data-rc="${esc(r.receipt_path)}">View receipt</button><button class="btn pri sm" data-rep="${r.id}" data-d="confirm" data-amt="${r.amount_claimed}">Confirm</button><button class="btn sm" data-rep="${r.id}" data-d="reject">Reject</button></div></div>`).join('')||'<p class="fine">No repayments waiting.</p>'}
   L.innerHTML=h;$('#asof').textContent='As of '+new Date().toLocaleString('en-NG')}
 $('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;msg();
-  if(b.dataset.d){const reason=prompt('Reason or note (required)');if(!reason)return;
+  if(b.dataset.d&&b.dataset.id){const reason=prompt('Reason or note (required)');if(!reason)return;
     const{error}=await sb.rpc('staff_decide_application',{p_app:b.dataset.id,p_decision:b.dataset.d,p_reason:reason});if(error)return msg(error.message);msg('Saved.');load()}
+  if(b.dataset.rc){const w=window.open('','_blank');const{data,error}=await sb.storage.from('receipts').createSignedUrl(b.dataset.rc,300);if(error||!data){if(w)w.close();return msg('Could not open the receipt.')}if(w)w.location=data.signedUrl;else location.href=data.signedUrl}
+  if(b.dataset.rep){const note=prompt('Note (required)');if(!note)return;let amt=null;if(b.dataset.d==='confirm'){amt=prompt('Amount received (naira)',b.dataset.amt);if(!amt)return;amt=+amt.replace(/,/g,'')}
+    const{error}=await sb.rpc('staff_review_repayment',{p_rep:b.dataset.rep,p_decision:b.dataset.d,p_amount:amt,p_note:note});if(error)return msg(error.message);msg('Saved.');load()}
   if(b.dataset.loan){const ref=prompt('Bank transfer reference');if(!ref)return;const amt=prompt('Amount transferred (naira)',b.dataset.amt);if(!amt)return;
     const{error}=await sb.rpc('staff_confirm_disbursement',{p_loan:b.dataset.loan,p_amount:+amt.replace(/,/g,''),p_ref:ref,p_note:prompt('Note (optional)')||''});if(error)return msg(error.message);msg('Disbursement recorded.');load()}};
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-selected',x===b));load()};
