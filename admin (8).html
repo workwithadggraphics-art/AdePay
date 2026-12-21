@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121B3C">
+<title>AdePay Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#121B3C;--sky:#70ABF9;--orange:#FF5600;--bg:#F4F7FD;--card:#fff;--ink:#121B3C;--mut:#44507A;--line:#D5DFF3;--soft:#EEF3FC;--warn:#FFF1E8;--warnb:#FFC9A8;--ok:#E3F8ED;--okb:#9BE3BC;--err:#B3261E}
+html[data-theme=dark]{--bg:#0B1126;--card:#121B3C;--ink:#EAF0FF;--mut:#B8C4E6;--line:#2A3563;--soft:#1B2754;--warn:#3A2418;--warnb:#7A4A2E;--ok:#10301F;--okb:#1F6B43;--err:#FF9A90}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 15px/1.5 "Bricolage Grotesque",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:17px;font-weight:600}h3{font-size:16px;font-weight:600}
+.mut,.meta{color:var(--mut)}.meta{font-size:13px}.sp{flex:1}
+.app{display:flex;min-height:100vh;min-height:100dvh}
+.side{width:264px;flex:none;background:var(--navy);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:4px 10px 16px}.brand svg{width:32px;height:32px}
+.grp{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9FB0DA;padding:14px 12px 6px}
+.nv{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#DCE6FF;text-align:left;cursor:pointer}
+.nv:hover{background:rgba(255,255,255,.08)}.nv[aria-current=page]{background:#fff;color:#121B3C;font-weight:600}
+.bd{min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--orange);color:#121B3C;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.sfoot{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.main{flex:1;min-width:0}
+.top{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:20px;font-weight:600}.menu{display:none}
+.who{font-size:13px;color:var(--mut)}
+.wr{max-width:920px;margin:0 auto;padding:20px}
+.scrim{position:fixed;inset:0;background:rgba(11,17,38,.55);z-index:25}
+@media(max-width:899px){.side{position:fixed;left:0;top:0;bottom:0;z-index:30;transform:translateX(-102%);transition:transform .2s;width:min(300px,86vw)}body.nav .side{transform:none}.menu{display:inline-grid}.who{display:none}.top{padding:8px 12px}.wr{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ink);background:transparent;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#121B3C}.btn.dng{border-color:var(--err);color:var(--err)}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}.btn.ico{min-width:44px;padding:0;border-color:var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.intro{margin-bottom:14px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.big{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.kvs{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 0;font-size:14px}.kvs dt{color:var(--mut)}.kvs dd{margin:0;overflow-wrap:anywhere}
+.box{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pl{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--soft);white-space:nowrap}.pl i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.pl.warn i{background:var(--orange)}.pl.ok i{background:#1DCB71}.pl.off i{background:#8A94B8}
+.nt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px;background:var(--soft)}.nt.warn{background:var(--warn);border-color:var(--warnb)}.nt.ok{background:var(--ok);border-color:var(--okb)}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px 16px;text-align:center;color:var(--mut)}
+.fm label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+input,select,textarea{display:block;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:4px;background:var(--card);color:var(--ink)}
+textarea{padding:12px 14px;line-height:1.5}
+.ck{display:flex!important;gap:10px;align-items:flex-start;color:var(--ink)!important;font-size:14px!important}.ck input{width:22px;min-height:0;height:22px;margin:1px 0 0;flex:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:599px){.g2{grid-template-columns:1fr}}
+.srow{display:flex;gap:8px;align-items:flex-end}.srow>div{flex:1}.srow .btn{margin-bottom:0}
+details.dt{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px}
+details.dt>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-radius:18px;min-height:56px}
+details.dt>summary::-webkit-details-marker{display:none}details.dt[open]>summary{border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}.dt .bd2{padding:4px 16px 16px}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 10px}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,92vw);background:var(--card);color:var(--ink);max-height:92dvh}
+dialog::backdrop{background:rgba(11,17,38,.6)}.dlg{padding:20px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;max-width:92vw;z-index:60;box-shadow:0 6px 24px rgba(0,0,0,.3)}#toast.bad{background:#FFE3E0;color:#7A1710}
+.lg{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:var(--navy)}.lgc{width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:24px}
+.err{color:var(--err);font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="mk" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#1B2754" stroke="#70ABF9" stroke-width="2"/><path d="M13 36 24 11l11 25" fill="none" stroke="#70ABF9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 28h11" stroke="#FF5600" stroke-width="5" stroke-linecap="round"/></symbol></svg>
+
+<div id="s-login" class="lg" hidden><form id="login" class="lgc fm" novalidate>
+ <div class="brand" style="color:var(--ink);padding:0 0 10px"><svg><use href="#mk"/></svg>AdePay Admin</div>
+ <p class="mut">Staff sign-in</p>
+ <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email">
+ <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+ <p class="err" id="lerr" role="alert"></p>
+ <button class="btn pri" style="width:100%;margin-top:16px">Sign in</button>
+</form></div>
+
+<div id="s-no" class="lg" hidden><div class="lgc"><h2>No staff access</h2><p class="mut" style="margin:6px 0 16px">This account is not part of the AdePay team. Ask a super admin to add you.</p><button class="btn" data-act="out">Sign out</button></div></div>
+
+<div id="s-app" class="app" hidden>
+ <aside class="side" id="side"><div class="brand"><svg><use href="#mk"/></svg>AdePay Admin</div><nav id="nav" aria-label="Admin sections"></nav><div class="sfoot"><button class="nv" id="theme"></button><button class="nv" data-act="out">Sign out</button></div></aside>
+ <div class="main">
+  <header class="top"><button class="btn ico menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <h1 id="ttl"></h1><span class="sp"></span><span class="who" id="who"></span>
+   <button class="btn sm" id="refresh">Refresh</button></header>
+  <main class="wr"><div id="view"></div><p class="meta" id="asof" style="margin-top:14px"></p></main>
+ </div>
+</div>
+<div id="scrim" class="scrim" hidden></div>
+<dialog id="dlg" aria-modal="true"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+if(typeof supabase==='undefined'||typeof ADEPAY==='undefined'){document.body.innerHTML='<div style="padding:32px;font-family:system-ui;text-align:center"><p>The admin page could not load. Check your connection.</p><button onclick="location.reload()" style="min-height:44px;padding:0 18px">Try again</button></div>';throw new Error('Required script did not load')}
+const sb=supabase.createClient(ADEPAY.SUPABASE_URL,ADEPAY.SUPABASE_ANON_KEY);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ngn=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}),money=n=>ngn.format(+n);
+const fd=d=>new Date(d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
+const todayL=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const imgUrl=p=>`${ADEPAY.SUPABASE_URL}/storage/v1/object/public/banners/${p}`;
+const PA=l=>[].concat(l.payout_accounts||[])[0];
+const pill=(t,c='')=>`<span class="pl ${c}"><i></i>${esc(t)}</span>`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const intro=t=>`<p class="mut intro">${t}</p>`;
+const fld=(n,l,v,t='text',x='')=>`<label>${l}<input name="${n}" type="${t}"${t==='number'?' step="any"':''} value="${esc(v??'')}" ${x}></label>`;
+let SU=false,ME=null,SEC='apps',CACHE={};
+
+/* theme (shares the customer app's setting) */
+function applyTheme(){const p=lsGet('ap_theme')||'system',dark=p==='dark'||(p==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';$('#theme').textContent=dark?'Light mode':'Dark mode'}
+$('#theme').onclick=()=>{lsSet('ap_theme',document.documentElement.dataset.theme==='dark'?'light':'dark');applyTheme()};applyTheme();
+
+/* messages and dialogs */
+let TT;function toast(m,bad){const t=$('#toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(TT);TT=setTimeout(()=>t.hidden=true,bad?6000:3500)}
+function fieldHTML(f){const v=esc(f.value??''),req=f.required===false?'':'required';
+  if(f.type==='textarea')return`<label>${f.label}<textarea name="${f.name}" rows="4" ${req}>${v}</textarea></label>`;
+  if(f.type==='select')return`<label>${f.label}<select name="${f.name}">${f.options.map(([k,l])=>`<option value="${k}"${k===f.value?' selected':''}>${l}</option>`).join('')}</select></label>`;
+  return`<label>${f.label}<input name="${f.name}" type="${f.type||'text'}"${f.type==='number'?' step="any"':''} value="${v}" ${req}></label>`}
+function ask({title,text='',fields=[],checks=[],ok='Confirm',danger=false}){return new Promise(res=>{const d=$('#dlg');
+  d.innerHTML=`<form class="dlg fm" id="dlgf" novalidate><h2>${esc(title)}</h2>${text?`<p class="mut" style="margin-top:6px">${esc(text)}</p>`:''}${fields.map(fieldHTML).join('')}${checks.map((c,i)=>`<label class="ck"><input type="checkbox" name="ck${i}">${esc(c)}</label>`).join('')}<p class="err" id="dlge" role="alert"></p><div class="acts" style="justify-content:flex-end"><button type="button" class="btn" id="dlgx">Cancel</button><button class="btn ${danger?'dng':'pri'}">${esc(ok)}</button></div></form>`;
+  const f=$('#dlgf');let done=false;const fin=v=>{if(done)return;done=true;d.close();res(v)};
+  $('#dlgx').onclick=()=>fin(null);d.oncancel=e=>{e.preventDefault();fin(null)};
+  f.onsubmit=e=>{e.preventDefault();const miss=[...f.elements].find(x=>(x.required&&!String(x.value).trim())||(x.type==='checkbox'&&!x.checked));
+    if(miss){$('#dlge').textContent=miss.type==='checkbox'?'Please tick the confirmation box.':'Please fill in every field.';miss.focus();return}
+    fin(Object.fromEntries(new FormData(f)))};
+  d.showModal();const first=f.querySelector('input:not([type=checkbox]),textarea,select');if(first)first.focus()})}
+async function rpc(n,p,ok='Saved'){const{error}=await sb.rpc(n,p);if(error){toast(error.message,1);return false}toast(ok);return true}
+async function q(p){const{data,error}=await p;if(error)throw error;return data}
+
+/* sections */
+const SECS=[{g:'Work queue',i:[['apps','Applications'],['disb','Disbursements'],['rep','Repayments']]},{g:'Monitor',i:[['due','Due soon'],['loans','All loans']]},
+ {g:'Configure',su:true,i:[['prod','Products'],['set','Settings'],['ban','Banners'],['agr','Agreement'],['team','Team']]}];
+const TITLES=Object.fromEntries(SECS.flatMap(g=>g.i));
+const allowed=id=>SECS.some(g=>(!g.su||SU)&&g.i.some(x=>x[0]===id));
+function buildNav(){$('#nav').innerHTML=SECS.filter(g=>!g.su||SU).map(g=>`<div class="grp">${g.g}</div>`+g.i.map(([id,l])=>`<button class="nv" data-s="${id}">${l}<span class="bd" data-b="${id}" hidden></span></button>`).join('')).join('')}
+function navOpen(o){document.body.classList.toggle('nav',o);$('#scrim').hidden=!o;$('#menu').setAttribute('aria-expanded',o)}
+$('#menu').onclick=()=>navOpen(true);$('#scrim').onclick=()=>navOpen(false);
+$('#nav').onclick=e=>{const b=e.target.closest('[data-s]');if(b){navOpen(false);go(b.dataset.s)}};
+$('#refresh').onclick=()=>go(SEC);
+async function counts(){try{const c=(t,f)=>f(sb.from(t).select('id',{count:'exact',head:true}));
+  const[a,d,r,l]=await Promise.all([c('loan_applications',x=>x.in('status',['submitted','under_review','more_info'])),c('loans',x=>x.eq('status','awaiting_disbursement')),c('repayments',x=>x.eq('status','pending')),
+    sb.from('loans').select('status,due_date').in('status',['active','partially_repaid','overdue'])]);
+  const t=Date.now(),due=(l.data||[]).filter(x=>x.status==='overdue'||Math.ceil((new Date(x.due_date)-t)/864e5)<=3).length;
+  Object.entries({apps:a.count,disb:d.count,rep:r.count,due}).forEach(([k,v])=>{const e=$(`[data-b=${k}]`);if(e){e.textContent=v||'';e.hidden=!v}})}catch(e){}}
+const R={};
+async function go(id){if(!allowed(id))id='apps';SEC=id;CACHE={};history.replaceState(null,'','#'+id);
+  $$('#nav [data-s]').forEach(b=>b.dataset.s===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#ttl').textContent=TITLES[id];$('#view').innerHTML='<p class="mut">Loading…</p>';
+  try{$('#view').innerHTML=await R[id]()}catch(e){$('#view').innerHTML=`<div class="nt warn">${esc(e.message||'Something went wrong.')} <button class="btn sm" data-act="reload" style="margin-left:8px">Try again</button></div>`}
+  $('#asof').textContent='Updated '+new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});counts();window.scrollTo(0,0)}
+
+R.apps=async()=>{const d=await q(sb.from('loan_applications').select('*,profiles(username),loan_products(name)').in('status',['submitted','under_review','more_info']).order('submitted_at'));
+  return intro('Review each application. Approving creates an offer the customer can accept within 7 days.')+(d.map(a=>`<article class="cd"><div class="hd"><div><div class="big">${money(a.requested_amount)}</div><div class="meta">${esc(a.application_reference)}</div></div>${a.status==='more_info'?pill('Waiting for customer'):pill('Needs a decision','warn')}</div>
+  <dl class="kvs"><dt>Customer</dt><dd>${esc(a.profiles?.username)}</dd><dt>Product</dt><dd>${esc(a.loan_products?.name)}</dd><dt>Submitted</dt><dd>${fd(a.submitted_at)}</dd><dt>Business</dt><dd>${esc(a.business_name)||'-'}</dd><dt>Purpose</dt><dd>${esc(a.purpose)||'-'}</dd></dl>
+  ${a.status==='more_info'?`<div class="nt">You asked: ${esc(a.decision_reason)}</div>`:''}${a.customer_reply?`<div class="nt ok"><b>Customer reply:</b> ${esc(a.customer_reply)}</div>`:''}
+  <div class="acts"><button class="btn pri sm" data-act="decide" data-d="approve" data-id="${a.id}">Approve</button><button class="btn sm" data-act="decide" data-d="more_info" data-id="${a.id}">Ask for info</button><button class="btn dng sm" data-act="decide" data-d="decline" data-id="${a.id}">Decline</button></div></article>`).join('')||empty('No applications are waiting.'))};
+R.disb=async()=>{const d=await q(sb.from('loans').select('*,profiles(username),payout_accounts(*)').eq('status','awaiting_disbursement').order('created_at'));d.forEach(l=>CACHE[l.id]=l);
+  return intro('Send the money by bank transfer first, then record it here with the transfer reference.')+(d.map(l=>{const p=PA(l);return`<article class="cd"><div class="hd"><div><div class="meta">Send</div><div class="big">${money(l.principal_amount)}</div><div class="meta">${esc(l.loan_id)}, ${esc(l.profiles?.username)}, accepted ${fd(l.created_at)}</div></div>${pill('Awaiting transfer','warn')}</div>
+  ${p?`<div class="box"><div class="meta">Send to</div><div><b>${esc(p.bank_name)}</b>, ${esc(p.account_number)} <button class="btn sm" data-act="copy" data-v="${esc(p.account_number)}" style="margin-left:6px">Copy</button></div><div>${esc(p.account_name)} <span class="meta">(${esc(p.account_type)} account)</span></div></div>${p.account_type==='business'?'<div class="nt warn">Business account: confirm it belongs to the customer\'s business before sending.</div>':''}`:'<div class="nt warn"><b>No payout account yet.</b> The customer must add one before you can disburse.</div>'}
+  <div class="acts"><button class="btn pri sm" data-act="disburse" data-id="${l.id}"${p?'':' disabled'}>Confirm disbursed</button><button class="btn sm" data-act="editpa" data-id="${l.id}">Edit account</button></div></article>`}).join('')||empty('No loans are waiting for disbursement.'))};
+const OCRF={not_a_receipt:'This does not look like a bank receipt',not_successful:'The receipt does not show a successful transfer',amount_unreadable:'The amount could not be read',date_differs:'The date differs from what the customer entered',reference_unreadable:'The reference could not be read',reference_differs:'The reference differs from what the customer entered',recipient_differs:'The receiving account does not match your repayment account',recipient_unreadable:'The receiving account could not be read',receipt_reused:'The same receipt file was used on another payment'};
+const ocrHTML=r=>{if(r.ocr_status==='pending')return'<div class="nt">Reading the receipt…</div>';if(r.ocr_status==='failed')return`<div class="nt warn"><b>The receipt could not be read.</b> Check it by eye. ${esc(r.ocr_error||'')}</div>`;
+  const fl=r.ocr_flags||[];return`<div class="nt ${fl.length?'warn':'ok'}"><div>Receipt reads: ${r.ocr_amount?money(r.ocr_amount):'amount unclear'}, ${r.ocr_date?fd(r.ocr_date):'date unclear'}, reference ${esc(r.ocr_reference||'unclear')}, account ending ${esc(r.ocr_recipient_last4||'unclear')}</div>`
+   +(fl.length?fl.map(f=>`<div><b>Check:</b> ${f==='amount_differs'?`The amount on the receipt (${money(r.ocr_amount)}) differs from ${money(r.amount_claimed)}`:OCRF[f]}</div>`).join(''):'<div>Matches what the customer entered. Still check your bank statement.</div>')+'</div>'};
+R.rep=async()=>{const d=await q(sb.from('repayments').select('*,profiles(username),loans(loan_id,outstanding_amount)').eq('status','pending').order('submitted_at'));
+  return intro('Check each receipt against your bank statement. The automatic reading is only a guide.')+(d.map(r=>`<article class="cd"><div class="hd"><div><div class="big">${money(r.amount_claimed)}</div><div class="meta">${esc(r.loans?.loan_id)}, ${esc(r.profiles?.username)}</div></div>${pill('Needs checking','warn')}</div>
+  <dl class="kvs"><dt>Paid on</dt><dd>${fd(r.paid_on)}</dd><dt>Reference</dt><dd>${esc(r.bank_reference)}</dd><dt>Still owed</dt><dd>${money(r.loans?.outstanding_amount)}</dd></dl>${ocrHTML(r)}
+  <div class="acts"><button class="btn sm" data-act="receipt" data-p="${esc(r.receipt_path)}">View receipt</button><button class="btn sm" data-act="ocr" data-id="${r.id}">Read again</button><button class="btn pri sm" data-act="repok" data-id="${r.id}" data-amt="${r.amount_claimed}" data-flags="${(r.ocr_flags||[]).length||r.ocr_status!=='done'?1:0}">Confirm</button><button class="btn dng sm" data-act="repno" data-id="${r.id}">Reject</button></div></article>`).join('')||empty('No repayments are waiting.'))};
+const LST={overdue:['Overdue','warn'],partially_repaid:['Partly repaid',''],active:['Active',''],awaiting_disbursement:['Awaiting transfer','warn'],repaid:['Repaid','ok'],cancelled:['Cancelled','off']};
+const loanCard=(l,extra='')=>`<article class="cd"><div class="hd"><div><div class="big">${esc(l.loan_id)}</div><div class="meta">${esc(l.profiles?.username)}</div></div>${pill(...(LST[l.status]||[l.status]))}</div><dl class="kvs"><dt>Outstanding</dt><dd>${money(l.outstanding_amount)} of ${money(l.total_repayable)}</dd><dt>Due</dt><dd>${l.due_date?fd(l.due_date):'Not disbursed yet'}</dd></dl>${extra}</article>`;
+R.due=async()=>{const d=await q(sb.from('loans').select('*,profiles(username)').in('status',['active','partially_repaid','overdue']).order('due_date'));const t=Date.now();
+  const L=d.map(l=>({l,n:Math.ceil((new Date(l.due_date)-t)/864e5)})).filter(x=>x.l.status==='overdue'||x.n<=3);
+  return intro('Loans that are overdue or due within 3 days.')+(L.map(({l,n})=>loanCard(l,`<div class="nt ${l.status==='overdue'?'warn':''}">${l.status==='overdue'?'Overdue':n<=0?'Due today':'Due in '+n+' day'+(n===1?'':'s')}</div>`)).join('')||empty('Nothing is due soon and nothing is overdue.'))};
+R.loans=async()=>{const d=await q(sb.from('loans').select('*,profiles(username)').order('created_at',{ascending:false}).limit(50));return intro('The 50 most recent loans.')+(d.map(l=>loanCard(l)).join('')||empty('No loans yet.'))};
+R.prod=async()=>{const d=await q(sb.from('loan_products').select('*').order('created_at'));
+  const f=p=>`<form class="fm" data-f="prod" data-id="${p?p.id:''}"><div class="g2">${fld('name','Name',p?.name)}${fld('description','Description',p?.description)}${fld('min','Minimum amount (naira)',p?.min_amount,'number')}${fld('max','Maximum amount (naira)',p?.max_amount,'number')}${fld('rate','Interest (% flat for the term)',p?.interest_rate,'number')}${fld('days','Repayment period (days)',p?.duration_days,'number')}${fld('fp','Fee (% of principal)',p?.fee_percent??0,'number')}${fld('ff','Fee (flat, naira)',p?.fee_flat??0,'number')}</div><label class="ck" style="margin-top:12px"><input type="checkbox" name="active"${!p||p.is_active?' checked':''}>Open for applications</label><div class="acts"><button class="btn pri sm">${p?'Save product':'Add product'}</button></div></form>`;
+  return intro('Changing a product never changes loans or offers that already exist.')+`<details class="dt"><summary><h3>Add a loan product</h3><span class="meta">Tap to open</span></summary><div class="bd2">${f(null)}</div></details>`+d.map(p=>`<details class="dt"><summary><div><h3>${esc(p.name)}</h3><div class="meta">${money(p.min_amount)} to ${money(p.max_amount)}, ${+p.interest_rate}% flat, ${p.duration_days} days</div></div>${p.is_active?pill('Open','ok'):pill('Closed','off')}</summary><div class="bd2">${f(p)}</div></details>`).join('')};
+const SETG=[['Repayment account','Where customers send repayments.',['bank_name','account_name','account_number']],['Reminders and overdue rules','Policy values: have your legal adviser approve them.',['reminder_start_days','reminder_interval_hours','quiet_hours_start','quiet_hours_end','grace_days']],['Reapplication pause','Applied after a loan is repaid late.',['restriction_first_days','restriction_repeat_days']],['Customer support','The WhatsApp button on the customer Home screen.',['support_whatsapp']]];
+const LBL={grace_days:'Grace days after the due date',reminder_start_days:'Start reminders (days before due)',reminder_interval_hours:'Hours between reminders',quiet_hours_start:'Quiet hours start (hour, 0 to 23)',quiet_hours_end:'Quiet hours end (hour, 0 to 23)',restriction_first_days:'First pause on reapplying (days)',restriction_repeat_days:'Repeat pause (days)',bank_name:'Bank name',account_name:'Account name',account_number:'Account number',support_whatsapp:'WhatsApp number: digits only, with country code, for example 2348012345678. Leave empty to hide the button.'};
+R.set=async()=>{const d=await q(sb.from('app_settings').select('*').order('key'));const m=Object.fromEntries(d.map(x=>[x.key,x.value])),used=new Set(SETG.flatMap(g=>g[2]));
+  const one=k=>`<form class="fm" data-f="set" data-key="${k}"><div class="srow"><div><label for="s-${k}">${esc(LBL[k]||k)}</label><input id="s-${k}" name="v" value="${esc(m[k]??'')}"></div><button class="btn pri sm">Save</button></div></form>`;
+  const rest=d.map(x=>x.key).filter(k=>!used.has(k));
+  return intro('Changes apply immediately.')+SETG.map(([t,h,ks])=>`<article class="cd"><h2>${t}</h2><p class="meta">${h}</p>${ks.filter(k=>k in m).map(one).join('')||'<p class="meta" style="margin-top:8px">Not set up yet.</p>'}</article>`).join('')+(rest.length?`<article class="cd"><h2>Other</h2>${rest.map(one).join('')}</article>`:'')};
+const LK=b=>{const u=b?.button_url||'';return u.startsWith('app:')?u.slice(4):u?'web':'none'};
+const BTY={promotion:'Promotion',tip:'Repayment tip',announcement:'Announcement'};
+const bstate=b=>{const t=todayL();return !b.is_active?['Off','off']:b.starts_on>t?['Scheduled','']:(b.ends_on&&b.ends_on<t)?['Ended','off']:['Live','ok']};
+R.ban=async()=>{const d=await q(sb.from('banners').select('*').order('created_at',{ascending:false}));
+  const f=b=>`<form class="fm" data-f="ban" data-id="${b?b.id:''}" data-img="${esc(b?.image_path||'')}"><div class="g2"><label>Type<select name="type">${Object.entries(BTY).map(([k,v])=>`<option value="${k}"${b&&b.banner_type===k?' selected':''}>${v}</option>`).join('')}</select></label>${fld('headline','Headline (80 characters at most)',b?.headline)}</div>${fld('message','Message (200 characters at most)',b?.message)}
+  <div class="g2">${fld('btn','Button text (optional)',b?.button_text)}<label>Button goes to<select name="lk">${[['none','No button'],['loans','Loans tab'],['pay','Payments tab'],['me','Account tab'],['home','Home tab'],['web','A web address']].map(([k,l])=>`<option value="${k}"${LK(b)===k?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <div class="urlf" ${LK(b)==='web'?'':'hidden'}>${fld('url','Web address, starting with https://',LK(b)==='web'?b?.button_url:'')}</div>
+  <div class="g2">${fld('start','Starts',b?.starts_on||todayL(),'date')}${fld('end','Ends (optional)',b?.ends_on,'date')}</div>
+  ${b&&b.image_path?`<img src="${imgUrl(b.image_path)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:16px;margin-top:12px;display:block">`:''}<label>Image (optional). A square picture works best; it shows at the right of the banner.<input name="image" type="file" accept="image/*"></label>${fld('alt','Image description for screen readers',b?.image_alt)}
+  ${b&&b.image_path?'<label class="ck"><input type="checkbox" name="rmimg">Remove the image</label>':''}<label class="ck" style="margin-top:12px"><input type="checkbox" name="active"${!b||b.is_active?' checked':''}>Switched on</label>
+  <div class="acts"><button class="btn pri sm">${b?'Save banner':'Add banner'}</button>${b?`<button type="button" class="btn sm" data-act="bon" data-id="${b.id}" data-v="${b.is_active?0:1}">${b.is_active?'Switch off':'Switch on'}</button>`:''}</div></form>`;
+  return intro('Customers see every banner that is switched on and live today, one after another. Pop-ups are managed in the codebase, not here.')+`<details class="dt"><summary><h3>Add a banner</h3><span class="meta">Tap to open</span></summary><div class="bd2">${f(null)}</div></details>`
+   +d.map(b=>{const[s,c]=bstate(b);return`<details class="dt"><summary><div style="display:flex;gap:12px;align-items:center;min-width:0">${b.image_path?`<img class="thumb" src="${imgUrl(b.image_path)}" alt="">`:''}<div style="min-width:0"><h3>${esc(b.headline)}</h3><div class="meta">${BTY[b.banner_type]}, ${fd(b.starts_on)}${b.ends_on?' to '+fd(b.ends_on):''}</div></div></div>${pill(s,c)}</summary><div class="bd2">${f(b)}</div></details>`}).join('')};
+const nextVer=v=>{const m=String(v||'').match(/^(\d+)\.(\d+)$/);return m?m[1]+'.'+(+m[2]+1):''};
+R.agr=async()=>{const d=await q(sb.from('agreements').select('*').order('published_at',{ascending:false}));const cur=d.find(x=>x.is_current)||{};
+  const{count}=await sb.from('agreement_acceptances').select('*',{count:'exact',head:true}).eq('agreement_version',cur.version||'');
+  return intro(`Current version <b>${esc(cur.version||'none')}</b>. ${count??0} customers have accepted it. Publishing a new version makes every customer accept it again the next time they open the app. Have your legal adviser approve the text first.`)
+  +`<article class="cd"><form class="fm" data-f="agr"><h2>Publish a new version</h2><div class="g2">${fld('version','Version label',nextVer(cur.version))}${fld('title','Title',cur.title)}</div><label>Agreement text<textarea name="body" rows="18" required>${esc(cur.body)}</textarea></label><div class="acts"><button class="btn pri sm">Publish version</button></div></form></article>`
+  +`<div class="sh"><h2>Earlier versions</h2></div>`+(d.filter(x=>!x.is_current).map(x=>`<article class="cd"><b>${esc(x.version)}</b>: ${esc(x.title)}<div class="meta">Published ${fd(x.published_at)}</div></article>`).join('')||'<p class="meta">None yet.</p>')};
+R.team=async()=>{const d=await q(sb.rpc('staff_list'));
+  return intro('Admins review applications and confirm payments and disbursements. Super admins can also change products, settings, banners, the agreement and this team. There must always be one super admin.')
+  +d.map(m=>`<article class="cd"><div class="hd"><div><h3>${esc(m.username)}${m.user_id===ME.id?' (you)':''}</h3><div class="meta">${esc(m.email)}</div></div>${m.role==='super_admin'?pill('Super admin','ok'):pill('Admin')}</div>
+   <div class="acts">${m.role==='admin'?`<button class="btn sm" data-act="role" data-r="super_admin" data-em="${esc(m.email)}">Make super admin</button>`:`<button class="btn sm" data-act="role" data-r="admin" data-em="${esc(m.email)}">Make admin</button>`}<button class="btn dng sm" data-act="role" data-r="none" data-em="${esc(m.email)}">Remove access</button></div></article>`).join('')
+  +`<article class="cd"><form class="fm" data-f="team"><h2>Add a team member</h2><p class="meta">They must first create and verify an account in the app with this email.</p>${fld('email','Email','','email')}<label>Role<select name="role"><option value="admin">Admin</option><option value="super_admin">Super admin</option></select></label><div class="acts"><button class="btn pri sm">Add</button></div></form></article>`};
+
+/* actions */
+const A={};
+A.reload=()=>go(SEC);A.out=async()=>{await sb.auth.signOut();init()};
+A.copy=async b=>{try{await navigator.clipboard.writeText(b.dataset.v);toast('Copied')}catch(e){toast('Could not copy',1)}};
+A.decide=async b=>{const k=b.dataset.d,T={approve:['Approve this application','This creates a loan offer for the customer, valid for 7 days.','Reason or note','Approve'],more_info:['Ask for more information','Tell the customer exactly what you need.','What do you need?','Send request'],decline:['Decline this application','The customer will see this reason.','Reason','Decline']}[k];
+  const v=await ask({title:T[0],text:T[1],fields:[{name:'reason',label:T[2],type:'textarea'}],ok:T[3],danger:k==='decline'});if(!v)return;
+  if(await rpc('staff_decide_application',{p_app:b.dataset.id,p_decision:k,p_reason:v.reason}))go(SEC)};
+A.disburse=async b=>{const l=CACHE[b.dataset.id],v=await ask({title:'Confirm disbursement',text:`Record that you have sent the money for ${l.loan_id}.`,fields:[{name:'ref',label:'Bank transfer reference'},{name:'amount',label:'Amount transferred (naira)',type:'number',value:l.principal_amount},{name:'note',label:'Note (optional)',type:'textarea',required:false}],checks:['I checked that the account name matches the customer or their business'],ok:'Confirm disbursed'});if(!v)return;
+  if(await rpc('staff_confirm_disbursement',{p_loan:l.id,p_amount:+v.amount,p_ref:v.ref,p_note:v.note||''},'Disbursement recorded'))go(SEC)};
+A.editpa=async b=>{const l=CACHE[b.dataset.id],p=PA(l)||{};
+  const v=await ask({title:'Edit payout account',text:'Only possible before disbursement. The customer is notified and the change is logged.',fields:[{name:'bank',label:'Bank name',value:p.bank_name},{name:'number',label:'Account number (10 digits)',value:p.account_number},{name:'name',label:'Account name',value:p.account_name},{name:'type',label:'Account type',type:'select',value:p.account_type||'personal',options:[['personal','Personal'],['business','Business']]},{name:'reason',label:'Reason for the change',type:'textarea'}],ok:'Save account'});if(!v)return;
+  if(await rpc('staff_update_payout_account',{p_loan:l.id,p_bank:v.bank,p_number:v.number,p_name:v.name,p_type:v.type,p_reason:v.reason},'Account updated'))go(SEC)};
+A.receipt=async b=>{const w=window.open('','_blank');const{data,error}=await sb.storage.from('receipts').createSignedUrl(b.dataset.p,300);if(error||!data){if(w)w.close();return toast('Could not open the receipt.',1)}if(w)w.location=data.signedUrl;else location.href=data.signedUrl};
+A.ocr=async b=>{toast('Reading the receipt…');const{error}=await sb.functions.invoke('read-receipt',{body:{id:b.dataset.id}});if(error)return toast('Could not read the receipt right now.',1);go(SEC)};
+A.repok=async b=>{const fl=b.dataset.flags==='1',v=await ask({title:'Confirm this payment',text:fl?'The automatic check found issues or did not finish. Review the receipt before confirming.':'Check the amount against your bank statement.',fields:[{name:'amount',label:'Amount received (naira)',type:'number',value:b.dataset.amt},{name:'note',label:'Note',type:'textarea'}],checks:fl?['I reviewed the receipt and any differences']:[],ok:'Confirm payment'});if(!v)return;
+  if(await rpc('staff_review_repayment',{p_rep:b.dataset.id,p_decision:'confirm',p_amount:+v.amount,p_note:v.note},'Payment confirmed'))go(SEC)};
+A.repno=async b=>{const v=await ask({title:'Reject this payment',text:'The customer will see your note.',fields:[{name:'note',label:'Reason',type:'textarea'}],ok:'Reject',danger:true});if(!v)return;
+  if(await rpc('staff_review_repayment',{p_rep:b.dataset.id,p_decision:'reject',p_amount:null,p_note:v.note},'Payment rejected'))go(SEC)};
+A.bon=async b=>{if(await rpc('staff_set_banner_active',{p_id:b.dataset.id,p_on:b.dataset.v==='1'}))go(SEC)};
+A.role=async b=>{const t=b.dataset.r,v=await ask({title:t==='super_admin'?'Make super admin':t==='none'?'Remove access':'Change to admin',text:t==='super_admin'?'They will be able to change settings, banners, the agreement and the team.':t==='none'?'This person will no longer be able to use the admin page.':'They will lose super admin access.',ok:'Confirm',danger:t==='none'});if(!v)return;
+  if(await rpc('staff_set_role',{p_email:b.dataset.em,p_role:t}))init()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&A[b.dataset.act])A[b.dataset.act](b)});
+document.addEventListener('change',e=>{if(e.target.name==='lk'){const f=e.target.closest('form');$('.urlf',f).hidden=e.target.value!=='web'}});
+
+async function prepImg(file){try{const bm=await createImageBitmap(file),sc=Math.min(1,600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);const x=c.getContext('2d'),png=file.type==='image/png';if(!png){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.85))}catch(x){return null}}
+const FORMS={
+ async prod(f){const v=n=>f[n].value;return rpc('staff_save_product',{p_id:f.dataset.id||null,p_name:v('name'),p_description:v('description'),p_min:+v('min'),p_max:+v('max'),p_rate:+v('rate'),p_fee_percent:+v('fp'),p_fee_flat:+v('ff'),p_days:parseInt(v('days'),10),p_active:f.active.checked})},
+ async set(f){return rpc('staff_save_setting',{p_key:f.dataset.key,p_value:f.v.value})},
+ async ban(f){if(f.lk.value!=='none'&&!f.btn.value.trim()){toast('Add the button text, or choose No button.',1);return false}
+  let img=f.dataset.img||'';if(f.rmimg&&f.rmimg.checked)img='';const file=f.image.files[0];
+  if(file){toast('Uploading the image…');const blob=await prepImg(file);if(!blob){toast('Could not read that image.',1);return false}
+   const ext=blob.type==='image/png'?'png':'jpg',name=crypto.randomUUID()+'.'+ext,up=await sb.storage.from('banners').upload(name,blob,{contentType:blob.type});if(up.error){toast('Image upload failed: '+up.error.message,1);return false}img=name}
+  const v=n=>f[n].value,k=v('lk');return rpc('staff_save_banner',{p_id:f.dataset.id||null,p_type:v('type'),p_headline:v('headline'),p_message:v('message'),p_btn_text:v('btn'),p_btn_url:k==='web'?v('url'):k==='none'?'':'app:'+k,p_start:v('start')||null,p_end:v('end')||null,p_active:f.active.checked,p_image:img,p_alt:v('alt')})},
+ async agr(f){const ok=await ask({title:'Publish this version?',text:'Every customer will need to accept it again the next time they open the app.',ok:'Publish'});if(!ok)return false;return rpc('staff_publish_agreement',{p_version:f.version.value,p_title:f.title.value,p_body:f.body.value},'Published')},
+ async team(f){return rpc('staff_set_role',{p_email:f.email.value,p_role:f.role.value})}};
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();const btn=$('.pri',f);if(btn)btn.disabled=true;
+  try{if(await FORMS[f.dataset.f](f))go(SEC)}finally{if(btn)btn.disabled=false}});
+
+/* sign-in and start-up */
+function screen(id){['login','no','app'].forEach(x=>$('#s-'+x).hidden=x!==id)}
+async function init(){const{data:{session}}=await sb.auth.getSession();
+  if(!session){ME=null;return screen('login')}
+  ME=session.user;const r=await sb.from('staff_roles').select('role').eq('user_id',ME.id).maybeSingle();
+  if(!r.data)return screen('no');
+  SU=r.data.role==='super_admin';$('#who').textContent=SU?'Super admin':'Admin';buildNav();screen('app');
+  const h=location.hash.slice(1);go(TITLES[h]&&allowed(h)?h:'apps')}
+$('#login').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+  const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)return $('#lerr').textContent='Email or password is incorrect.';$('#pw').value='';init()};
+init();
+</script>
+</body>
+</html>
