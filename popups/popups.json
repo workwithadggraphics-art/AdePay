@@ -3,6 +3,9 @@
   "id": "loan-pop-up",
   "image": "popups/pop-up 1.jpeg",
   "alt": "Loan offers",
-  "link": "app:loans"
+  "link": "app:loans",
+    "start": "2026-12-21",
+    "end": "2026-12-31",
+    "repeat": "once"
   }
 ]
