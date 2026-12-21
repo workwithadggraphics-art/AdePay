@@ -1,1 +1,8 @@
-[]
+[
+  {
+  "id": "loan pop-up",
+  "image": "pop-up 1.jpeg",
+  "alt": "Loan offers",
+  "link": "app:loans"
+  }
+]
