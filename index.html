@@ -373,7 +373,32 @@ button.bl{background:none;border:0;font-family:inherit;cursor:pointer;text-align
 <main id="v-dash" class="ap" hidden>
  <section id="t-home" class="tabp"><div class="wrap">
   <div class="top"><span id="d-av" style="width:40px;height:40px;flex:none"></span><h1 id="d-hi"></h1><button class="ib bellb" aria-label="Notifications"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="dot bdot" hidden></span></button><button class="ib moonb" aria-label="Switch to dark mode"></button></div>
-  <div class="bal"><div class="l1">Outstanding balance</div><div class="amt" id="d-amt"></div><div class="pills" id="d-pills"></div></div>
+  <div class="bal">
+  <div class="l1">Outstanding balance</div>
+
+  <div class="bal-row">
+    <div class="amt" id="d-amt">₦••••••</div>
+
+    <button
+      type="button"
+      id="d-amt-toggle"
+      class="balance-eye"
+      aria-label="Show outstanding balance"
+      aria-pressed="false"
+    >
+      <svg id="d-eye-icon" width="22" height="22"
+           viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="pills" id="d-pills"></div>
+</div>
   <div id="d-main" style="margin-top:16px"></div>
  </div></section>
  <section id="t-loans" class="tabp" hidden><div class="wrap"><div class="top"><h1 class="ttl">Loans</h1><button class="ib bellb" aria-label="Notifications"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="dot bdot" hidden></span></button><button class="ib moonb" aria-label="Switch to dark mode"></button></div><div id="lo-note"></div><div id="lo-list"></div><h2 class="sh">Loan history</h2><div id="lo-hist"></div></div></section>
