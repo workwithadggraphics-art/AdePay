@@ -3,7 +3,7 @@
     "id": "loan-repayment",
     "image": "wbanner3.jpeg",
     "alt": "Repay Loan offers",
-    "link": "app:payments",
+    "link": "app:pay",
     "start": "2026-12-23",
     "end": "2026-12-26"
     },
@@ -11,7 +11,7 @@
     "id": "loan-repayment",
     "image": "wbanner4.jpeg",
     "alt": "Repay loan offers",
-    "link": "app:payments",
+    "link": "app:pay",
     "start": "2026-12-23",
     "end": ""
     },
