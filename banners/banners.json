@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "loan-offer",
+    "image": "wbanner1.jpeg",
+    "alt": "Loan offers for small businesses",
+    "link": "app:loans",
+    "start": "2026-12-23",
+    "end": ""
+  },
+{
+    "id": "loan-offer",
+    "image": "wbanner2.jpeg",
+    "alt": "Loan repayment",
+    "link": "app:loans",
+    "start": "2026-12-23",
+    "end": ""
+  }
+]
