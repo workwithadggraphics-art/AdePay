@@ -194,6 +194,36 @@ input[type=date],input[type=file]{width:100%;min-height:48px;border:1px solid va
 .ib{border:0;color:var(--navy);width:44px;height:44px;border-radius:12px}
 .bal{background:#121B3C;color:#fff;border-radius:24px;padding:20px}.dk .bal{background:#1B2754;border:1px solid #2F3C73}
 .bal .l1{color:#C9D6EE;font-size:14px}.bal .amt{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:2px 0 10px}
+.bal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bal-row .amt {
+  margin: 2px 0 10px;
+}
+
+.balance-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  cursor: pointer;
+}
+
+.balance-eye:focus-visible {
+  outline: 2px solid #70ABF9;
+  outline-offset: 3px;
+}
 .loan{display:block;width:100%;text-align:left;border:0;background:#FF5600;color:#121B3C;border-radius:24px;padding:18px 20px;margin-bottom:16px;font:inherit;cursor:pointer}
 .loan .k{font-size:13px}.loan .id{font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.4}
 .loan .prog{background:rgba(18,27,60,.22);margin:12px 0 6px}.loan .prog i{background:#121B3C}.loan .cap{font-size:12px;margin:0}.loan .go{margin-top:10px;text-align:center;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
