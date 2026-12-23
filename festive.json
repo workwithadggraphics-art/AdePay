@@ -1,0 +1,6 @@
+{
+  "note": "Christmas snow shows on the logged-in screens from start to end (Lagos dates, both days included). Set enabled to false to switch it off, or change the dates.",
+  "enabled": true,
+  "start": "2026-12-23",
+  "end": "2026-12-26"
+}
