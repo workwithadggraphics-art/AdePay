@@ -1,5 +1,5 @@
 // Caches only the same-origin app shell. Supabase (cross-origin) calls are never cached, so no loan or account data is stored.
-const V = 'adepay-shell-v26';
+const V = 'adepay-shell-v27';
 const LIB = 'adepay-lib', SB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192 (2).png'];
 self.addEventListener('install', e => { e.waitUntil(Promise.all([caches.open(V).then(c => c.addAll(SHELL)), caches.open(LIB).then(c => c.match(SB).then(m => m || fetch(SB).then(res => c.put(SB, res)))).catch(() => {})])); self.skipWaiting(); });
