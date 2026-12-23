@@ -5,7 +5,7 @@
     "alt": "Loan offers",
     "link": "app:loans",
     "start": "2026-12-22",
-    "end": "2026-12-31",
+    "end": "",
     "repeat": "always"
   }
 ]
