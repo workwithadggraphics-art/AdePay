@@ -588,6 +588,47 @@ const openApp=()=>H.apps.find(a=>OPEN.includes(a.status)||(a.status==='approved'
 const evrow=(a,sub,b)=>`<div class="row"><div><div>${a}</div><div class="mut sm">${sub}</div></div><b>${b}</b></div>`;
 const pill=(t,c)=>`<span class="pill ${c||''}"><i></i>${esc(t)}</span>`;
 function tab(t){TAB=t;['home','loans','pay','me'].forEach(k=>{$('#t-'+k).hidden=k!==t;const b=$('.tab[data-tab='+k+']');if(k===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#sup').hidden=!(SUPURL&&t==='home');scrollTo(0,0);updateInstall();if(t==='home')maybePopup()}
+let DASH_BALANCE_VISIBLE = false;
+let DASH_BALANCE_VALUE = '';
+
+function updateDashboardBalance(value) {
+  DASH_BALANCE_VALUE = value;
+
+  const amount = $('#d-amt');
+  if (!amount) return;
+
+  amount.textContent = DASH_BALANCE_VISIBLE
+    ? DASH_BALANCE_VALUE
+    : '₦••••••';
+}
+
+$('#d-amt-toggle').addEventListener('click', () => {
+  DASH_BALANCE_VISIBLE = !DASH_BALANCE_VISIBLE;
+
+  updateDashboardBalance(DASH_BALANCE_VALUE);
+
+  const button = $('#d-amt-toggle');
+  const icon = $('#d-eye-icon');
+
+  button.setAttribute(
+    'aria-label',
+    DASH_BALANCE_VISIBLE
+      ? 'Hide outstanding balance'
+      : 'Show outstanding balance'
+  );
+
+  button.setAttribute(
+    'aria-pressed',
+    String(DASH_BALANCE_VISIBLE)
+  );
+
+  icon.innerHTML = DASH_BALANCE_VISIBLE
+    ? `<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+       <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3.1 3.8"/>
+       <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3-.5"/>`
+    : `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+       <circle cx="12" cy="12" r="3"/>`;
+});
 function renderDash(){const open=openLoan(),app=openApp();
   $('#d-av').replaceChildren(avatar(P.avatar_id,P.username));$('#d-hi').textContent='Hi, '+P.username;
   $updateDashboardBalance(
