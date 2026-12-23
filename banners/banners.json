@@ -6,7 +6,7 @@
     "link": "app: payment",
     "start": "2026-12-23",
     "end": "2026-12-26"
-    }'
+    },
   {
     "id": "loan-repayment",
     "image": "wbanner4.jpeg",
