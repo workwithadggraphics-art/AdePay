@@ -535,7 +535,7 @@ const pill=(t,c)=>`<span class="pill ${c||''}"><i></i>${esc(t)}</span>`;
 function tab(t){TAB=t;['home','loans','pay','me'].forEach(k=>{$('#t-'+k).hidden=k!==t;const b=$('.tab[data-tab='+k+']');if(k===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#sup').hidden=!(SUPURL&&t==='home');scrollTo(0,0);updateInstall();if(t==='home')maybePopup()}
 function renderDash(){const open=openLoan(),app=openApp();
   $('#d-av').replaceChildren(avatar(P.avatar_id,P.username));$('#d-hi').textContent='Hi, '+P.username;
-  $('#d-amt').textContent=money(H.loans.filter(l=>ACT.includes(l.status)).reduce((s,l)=>s+ +l.outstanding_amount,0));
+  BAL=money(H.loans.filter(l=>ACT.includes(l.status)).reduce((s,l)=>s+ +l.outstanding_amount,0));paintBal();
   $('#d-pills').innerHTML=open?pill(LS[open.status],open.status==='overdue'?'o':'')+(open.due_date?pill('Due '+fd(open.due_date),'o'):''):pill('No active loan');
   let h='';
   if(open){const tot=+open.total_repayable,paid=tot-+open.outstanding_amount;
