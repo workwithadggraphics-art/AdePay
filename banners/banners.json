@@ -2,8 +2,8 @@
   {
     "id": "loan-repayment",
     "image": "newyearbanneradp.jpeg",
-    "alt": "Repay Loan offers",
-    "link": "app:pay",
+    "alt": "View Loan offers",
+    "link": "app:loans",
     "start": "2027-01-01",
     "end": "2027-01-31"
     },
