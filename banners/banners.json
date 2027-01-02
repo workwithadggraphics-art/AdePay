@@ -13,7 +13,8 @@
     "alt": "Repay loan offers",
     "link": "app:pay",
     "start": "2026-12-23",
-    "end": ""
+    "end": "",
+    "enabled": "false"
     },
   {
     "id": "loan-offer",
